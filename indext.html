@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        
+        @keyframes slideUnderline {
+            from { left: -100%; }
+            to { left: 100%; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .nav-link {
+            @apply relative inline-block overflow-hidden transition-colors duration-300;
+        }
+        
+        .nav-link::after {
+            content: '';
+            @apply absolute bottom-0 h-0.5 w-full bg-gradient-to-r from-blue-500 to-blue-700;
+            left: -100%;
+            animation: slideUnderline 0.4s ease forwards;
+        }
+        
+        .nav-link:hover::after {
+            animation: slideUnderline 0.4s ease forwards;
+        }
+        
+        .card {
+            @apply transition-all duration-400 ease-out;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        .card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+        
+        .card:hover {
+            @apply -translate-y-2 scale-105 shadow-2xl;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12), 0 0 30px rgba(59, 130, 246, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-14 sm:h-16">
+                <div class="flex items-center">
+                    <h1 class="text-lg sm:text-xl md:text-2xl font-bold text-gray-900">Hackathons</h1>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                    <a href="#home" class="nav-link text-sm md:text-base text-gray-600 hover:text-blue-600 transition">Home</a>
+                    <a href="help.html" class="nav-link text-sm md:text-base text-gray-600 hover:text-blue-600 transition">Help</a>
+                    <a href="#cards" class="nav-link text-sm md:text-base text-gray-600 hover:text-blue-600 transition">Submit</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 rounded-lg text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition">Home</a>
+                <a href="help.html" class="block px-3 py-2 rounded-lg text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition">Help</a>
+                <a href="#cards" class="block px-3 py-2 rounded-lg text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition">Submit</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-6 sm:py-8 md:py-12">
+        <h2 id="home" class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-6 sm:mb-8">Welcome</h2>
+
+        <!-- Team Details Section -->
+        <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-indigo-200 rounded-xl p-4 sm:p-6 mb-8 sm:mb-10">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+                <!-- Team Header -->
+                <div class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+                    <div id="team-card-logo" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-lg sm:text-xl flex-shrink-0">T1</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 id="team-card-name" class="text-lg sm:text-2xl font-bold text-indigo-700">Team 1</h3>
+                            <button id="team-card-edit-btn" class="p-1 hover:bg-indigo-200 rounded-lg transition inline-flex flex-shrink-0">
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <p id="team-card-detail" class="text-xs sm:text-sm text-indigo-600 mt-1">Team project - Mobile App</p>
+                    </div>
+                </div>
+
+                <!-- Team Stats -->
+                <div class="flex gap-4 sm:gap-6">
+                    <div class="text-center">
+                        <div id="member-count" class="text-xl sm:text-2xl font-bold text-indigo-700">4</div>
+                        <div class="text-xs sm:text-sm text-indigo-600">Members</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Members Grid -->
+            <div class="mt-6 pt-6 border-t border-indigo-200">
+                <h4 class="text-sm sm:text-base font-semibold text-indigo-700 mb-4">Team Members</h4>
+                <div id="team-card-members" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <!-- members rendered by JS -->
+                </div>
+            </div>
+        </div>
+
+        <div id="cards" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+            <!-- Card 1: GitHub Link -->
+            <div class="card bg-white rounded-lg shadow-md p-3 sm:p-4">
+                <h3 class="text-base sm:text-lg font-semibold text-gray-900 mb-3">GitHub Link</h3>
+                
+                <!-- Custom Timer -->
+                <div class="mb-3 bg-red-50 rounded-lg p-3 border border-red-100">
+                    <p class="text-xs font-medium text-red-800 mb-2">Timer:</p>
+                    <div class="flex justify-center gap-1 mb-2">
+                        <input id="github-hours" type="number" min="0" value="0" placeholder="HH"
+                            class="w-12 sm:w-14 p-1.5 text-xs sm:text-sm border border-red-200 rounded text-center font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent hover:border-red-300">
+                        <span class="text-base sm:text-lg font-bold text-red-600">:</span>
+                        <input id="github-minutes" type="number" min="0" max="59" value="0" placeholder="MM"
+                            class="w-12 sm:w-14 p-1.5 text-xs sm:text-sm border border-red-200 rounded text-center font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent hover:border-red-300">
+                        <span class="text-base sm:text-lg font-bold text-red-600">:</span>
+                        <input id="github-seconds" type="number" min="0" max="59" value="0" placeholder="SS"
+                            class="w-12 sm:w-14 p-1.5 text-xs sm:text-sm border border-red-200 rounded text-center font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent hover:border-red-300">
+                    </div>
+                    <div id="github-display" class="text-2xl sm:text-3xl font-mono font-bold text-red-600 text-center mb-2">
+                        00:00:00
+                    </div>
+                    <div class="flex justify-center gap-1 sm:gap-2">
+                        <button onclick="timerStart('github')"
+                            class="px-2 sm:px-3 py-1 text-xs bg-green-500 hover:bg-green-600 active:bg-green-700 text-white font-semibold rounded transition-colors duration-200 hover:shadow focus:outline-none focus:ring-2 focus:ring-green-300">
+                            Start
+                        </button>
+                        <button onclick="timerPause('github')"
+                            class="px-2 sm:px-3 py-1 text-xs bg-yellow-500 hover:bg-yellow-600 active:bg-yellow-700 text-white font-semibold rounded transition-colors duration-200 hover:shadow focus:outline-none focus:ring-2 focus:ring-yellow-300">
+                            Pause
+                        </button>
+                        <button onclick="timerReset('github')"
+                            class="px-2 sm:px-3 py-1 text-xs bg-red-500 hover:bg-red-600 active:bg-red-700 text-white font-semibold rounded transition-colors duration-200 hover:shadow focus:outline-none focus:ring-2 focus:ring-red-300">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+                <form>
+                    <label class="block text-xs font-medium text-gray-700 mb-1">Enter GitHub Link</label>
+                    <input 
+                        type="url" 
+                        placeholder="https://github.com/username/repo" 
+                        class="w-full px-2 py-1.5 text-xs border border-gray-300 rounded transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent hover:border-gray-400"
+                        required
+                    >
+                    <button 
+                        type="submit" 
+                        class="mt-2 w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs font-bold py-1.5 px-3 rounded transition-colors duration-200 hover:shadow focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                        Submit
+                    </button>
+                </form>
+            </div>
+
+            <!-- Card 2: PPT Upload -->
+            <div class="card bg-white rounded-lg shadow-md p-3 sm:p-4">
+                <h3 class="text-base sm:text-lg font-semibold text-gray-900 mb-3">Upload PPT</h3>
+                
+                <!-- Custom Timer -->
+                <div class="mb-3 bg-orange-50 rounded-lg p-3 border border-orange-100">
+                    <p class="text-xs font-medium text-orange-800 mb-2">Timer:</p>
+                    <div class="flex justify-center gap-1 mb-2">
+                        <input id="ppt-hours" type="number" min="0" value="0" placeholder="HH"
+                            class="w-12 sm:w-14 p-1.5 text-xs sm:text-sm border border-orange-200 rounded text-center font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent hover:border-orange-300">
+                        <span class="text-base sm:text-lg font-bold text-orange-600">:</span>
+                        <input id="ppt-minutes" type="number" min="0" max="59" value="0" placeholder="MM"
+                            class="w-12 sm:w-14 p-1.5 text-xs sm:text-sm border border-orange-200 rounded text-center font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent hover:border-orange-300">
+                        <span class="text-base sm:text-lg font-bold text-orange-600">:</span>
+                        <input id="ppt-seconds" type="number" min="0" max="59" value="0" placeholder="SS"
+                            class="w-12 sm:w-14 p-1.5 text-xs sm:text-sm border border-orange-200 rounded text-center font-semibold transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent hover:border-orange-300">
+                    </div>
+                    <div id="ppt-display" class="text-2xl sm:text-3xl font-mono font-bold text-orange-600 text-center mb-2">
+                        00:00:00
+                    </div>
+                    <div class="flex justify-center gap-1 sm:gap-2">
+                        <button onclick="timerStart('ppt')"
+                            class="px-2 sm:px-3 py-1 text-xs bg-green-500 hover:bg-green-600 active:bg-green-700 text-white font-semibold rounded transition-colors duration-200 hover:shadow focus:outline-none focus:ring-2 focus:ring-green-300">
+                            Start
+                        </button>
+                        <button onclick="timerPause('ppt')"
+                            class="px-2 sm:px-3 py-1 text-xs bg-yellow-500 hover:bg-yellow-600 active:bg-yellow-700 text-white font-semibold rounded transition-colors duration-200 hover:shadow focus:outline-none focus:ring-2 focus:ring-yellow-300">
+                            Pause
+                        </button>
+                        <button onclick="timerReset('ppt')"
+                            class="px-2 sm:px-3 py-1 text-xs bg-red-500 hover:bg-red-600 active:bg-red-700 text-white font-semibold rounded transition-colors duration-200 hover:shadow focus:outline-none focus:ring-2 focus:ring-red-300">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+                <form>
+                    <label class="block text-xs font-medium text-gray-700 mb-1">Choose PPT File</label>
+                    <input 
+                        type="file" 
+                        accept=".ppt,.pptx" 
+                        class="w-full px-2 py-1.5 text-xs border border-gray-300 rounded transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent hover:border-gray-400 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-orange-50 file:text-orange-700 hover:file:bg-orange-100"
+                        required
+                    >
+                    <button 
+                        type="submit" 
+                        class="mt-2 w-full bg-green-600 hover:bg-green-700 active:bg-green-800 text-white text-xs font-bold py-1.5 px-3 rounded transition-colors duration-200 hover:shadow focus:outline-none focus:ring-2 focus:ring-green-500"
+                    >
+                        Upload
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Details Modal -->
+    <div id="team-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-md mx-4 max-h-96 overflow-y-auto">
+            <!-- Team Header Card -->
+            <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 p-6 sticky top-0">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center gap-3">
+                        <div id="modal-team-logo" class="w-12 h-12 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold text-lg flex-shrink-0">T1</div>
+                        <div>
+                            <h2 id="modal-team-name" class="text-lg font-bold text-indigo-700">Team 1</h2>
+                            <p id="modal-team-detail" class="text-xs text-indigo-600">Team project</p>
+                        </div>
+                    </div>
+                    <button id="team-modal-close" class="p-1 hover:bg-blue-200 rounded-full transition">
+                        <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Team Members List -->
+            <div class="p-6 space-y-3">
+                <div id="modal-team-members">
+                    <!-- members rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Close Button -->
+            <div class="sticky bottom-0 bg-white border-t p-4">
+                <button id="team-modal-close-btn" class="w-full px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // Multi-timer state management
+        const timerState = {
+            github: { totalSeconds: 0, interval: null },
+            ppt: { totalSeconds: 0, interval: null }
+        };
+
+        function formatTime(t) {
+            let h = String(Math.floor(t / 3600)).padStart(2, '0');
+            let m = String(Math.floor((t % 3600) / 60)).padStart(2, '0');
+            let s = String(t % 60).padStart(2, '0');
+            return `${h}:${m}:${s}`;
+        }
+
+        function timerStart(prefix) {
+            const state = timerState[prefix];
+            if (state.interval) return;
+
+            const h = +document.getElementById(prefix + '-hours').value;
+            const m = +document.getElementById(prefix + '-minutes').value;
+            const s = +document.getElementById(prefix + '-seconds').value;
+
+            if (state.totalSeconds === 0)
+                state.totalSeconds = h * 3600 + m * 60 + s;
+
+            if (state.totalSeconds <= 0) return;
+
+            const display = document.getElementById(prefix + '-display');
+            state.interval = setInterval(() => {
+                state.totalSeconds--;
+                display.innerText = formatTime(state.totalSeconds);
+
+                if (state.totalSeconds <= 0) {
+                    timerReset(prefix);
+                }
+            }, 1000);
+        }
+
+        function timerPause(prefix) {
+            const state = timerState[prefix];
+            clearInterval(state.interval);
+            state.interval = null;
+        }
+
+        function timerReset(prefix) {
+            const state = timerState[prefix];
+            clearInterval(state.interval);
+            state.interval = null;
+            state.totalSeconds = 0;
+            const display = document.getElementById(prefix + '-display');
+            display.innerText = "00:00:00";
+        }
+
+        // Update display when input values change
+        document.getElementById('github-hours').addEventListener('change', () => {
+            const h = +document.getElementById('github-hours').value;
+            const m = +document.getElementById('github-minutes').value;
+            const s = +document.getElementById('github-seconds').value;
+            document.getElementById('github-display').innerText = formatTime(h * 3600 + m * 60 + s);
+        });
+
+        document.getElementById('github-minutes').addEventListener('change', () => {
+            const h = +document.getElementById('github-hours').value;
+            const m = +document.getElementById('github-minutes').value;
+            const s = +document.getElementById('github-seconds').value;
+            document.getElementById('github-display').innerText = formatTime(h * 3600 + m * 60 + s);
+        });
+
+        document.getElementById('github-seconds').addEventListener('change', () => {
+            const h = +document.getElementById('github-hours').value;
+            const m = +document.getElementById('github-minutes').value;
+            const s = +document.getElementById('github-seconds').value;
+            document.getElementById('github-display').innerText = formatTime(h * 3600 + m * 60 + s);
+        });
+
+        document.getElementById('ppt-hours').addEventListener('change', () => {
+            const h = +document.getElementById('ppt-hours').value;
+            const m = +document.getElementById('ppt-minutes').value;
+            const s = +document.getElementById('ppt-seconds').value;
+            document.getElementById('ppt-display').innerText = formatTime(h * 3600 + m * 60 + s);
+        });
+
+        document.getElementById('ppt-minutes').addEventListener('change', () => {
+            const h = +document.getElementById('ppt-hours').value;
+            const m = +document.getElementById('ppt-minutes').value;
+            const s = +document.getElementById('ppt-seconds').value;
+            document.getElementById('ppt-display').innerText = formatTime(h * 3600 + m * 60 + s);
+        });
+
+        document.getElementById('ppt-seconds').addEventListener('change', () => {
+            const h = +document.getElementById('ppt-hours').value;
+            const m = +document.getElementById('ppt-minutes').value;
+            const s = +document.getElementById('ppt-seconds').value;
+            document.getElementById('ppt-display').innerText = formatTime(h * 3600 + m * 60 + s);
+        });
+
+        // ========== PPT Demo Upload Functionality ==========
+        const PPT_STORAGE_KEY = 'pptDemos_v1';
+
+        function loadPptDemos() {
+            try {
+                const raw = localStorage.getItem(PPT_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                console.warn('Failed to load PPT demos:', e);
+                return [];
+            }
+        }
+
+        function savePptDemos(demos) {
+            try {
+                localStorage.setItem(PPT_STORAGE_KEY, JSON.stringify(demos));
+            } catch (e) {
+                console.warn('Failed to save PPT demos:', e);
+            }
+        }
+
+        function addPptFile(file) {
+            if (!file.name.match(/\.(ppt|pptx)$/i)) {
+                alert('Please upload a valid PowerPoint file (.ppt or .pptx)');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const demos = loadPptDemos();
+                const newDemo = {
+                    id: Date.now(),
+                    name: file.name,
+                    uploadDate: new Date().toLocaleString(),
+                    size: (file.size / 1024 / 1024).toFixed(2),
+                    data: e.target.result
+                };
+                demos.push(newDemo);
+                savePptDemos(demos);
+                renderPptDemos();
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function deletePptDemo(id) {
+            if (!confirm('Are you sure you want to delete this PPT demo?')) return;
+            const demos = loadPptDemos().filter(d => d.id !== id);
+            savePptDemos(demos);
+            renderPptDemos();
+        }
+
+        function downloadPptDemo(id) {
+            const demos = loadPptDemos();
+            const demo = demos.find(d => d.id === id);
+            if (!demo) return;
+
+            const blob = new Blob([new Uint8Array(Object.values(demo.data))], {
+                type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = demo.name;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function renderPptDemos() {
+            const demos = loadPptDemos();
+            const listEl = document.getElementById('ppt-demo-list');
+            listEl.innerHTML = '';
+
+            if (demos.length === 0) {
+                listEl.innerHTML = '<p class="col-span-full text-center text-gray-500 text-sm">No PPT demos uploaded yet.</p>';
+                return;
+            }
+
+            demos.forEach(demo => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-lg shadow-md p-3 sm:p-4 hover:shadow-lg transition-shadow';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between mb-2">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm sm:text-base font-semibold text-gray-900 truncate" title="${demo.name}">${demo.name}</h4>
+                            <p class="text-xs text-gray-500 mt-1">Size: ${demo.size} MB</p>
+                            <p class="text-xs text-gray-400 mt-1">Uploaded: ${demo.uploadDate}</p>
+                        </div>
+                        <div class="flex gap-1 ml-2 flex-shrink-0">
+                            <button onclick="downloadPptDemo(${demo.id})" class="p-1 text-blue-600 hover:bg-blue-50 rounded" title="Download">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                </svg>
+                            </button>
+                            <button onclick="deletePptDemo(${demo.id})" class="p-1 text-red-600 hover:bg-red-50 rounded" title="Delete">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3H4v2h16V7h-3z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        // Wire up drag-drop and file input
+        const uploadZone = document.getElementById('ppt-upload-zone');
+        const fileInput = document.getElementById('ppt-file-input');
+        const browseBtn = document.getElementById('ppt-browse-btn');
+
+        if (uploadZone && fileInput && browseBtn) {
+            browseBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                fileInput.click();
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                Array.from(e.target.files).forEach(file => addPptFile(file));
+                e.target.value = '';
+            });
+
+            uploadZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadZone.classList.add('border-blue-500', 'bg-blue-100');
+            });
+
+            uploadZone.addEventListener('dragleave', () => {
+                uploadZone.classList.remove('border-blue-500', 'bg-blue-100');
+            });
+
+            uploadZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadZone.classList.remove('border-blue-500', 'bg-blue-100');
+                Array.from(e.dataTransfer.files).forEach(file => addPptFile(file));
+            });
+        }
+
+        // Initial render
+        renderPptDemos();
+
+        // ========== Team Modal Functionality ==========
+        const teamModal = document.getElementById('team-modal');
+        const teamNavBtn = document.getElementById('team-nav-btn');
+        const teamNavMobileBtn = document.getElementById('team-nav-mobile-btn');
+        const teamModalClose = document.getElementById('team-modal-close');
+        const teamModalCloseBtn = document.getElementById('team-modal-close-btn');
+
+        // ========== Team Data Management ==========
+        const TEAM_KEY = 'teamData_v1';
+
+        const defaultTeam = {
+            name: 'team alpha',
+            detail: 'Team project - Mobile App',
+            members: [
+                { name: 'Anisha Rai', sem: '3 Sem' },
+                { name: 'Sita Pandey', sem: '1 Sem' },
+                { name: 'Nisha Chaudhary', sem: '3 Sem' },
+                { name: 'Bibek Maharjan', sem: '1 Sem' }
+            ]
+        };
+
+        let team = loadTeam();
+
+        function loadTeam() {
+            try {
+                const raw = localStorage.getItem(TEAM_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) { console.warn('Failed to load team from storage', e); }
+            return defaultTeam;
+        }
+
+        function saveTeamToStorage() {
+            try { localStorage.setItem(TEAM_KEY, JSON.stringify(team)); } catch (e) { console.warn(e); }
+        }
+
+        function initialsFromName(name) {
+            if (!name) return 'T1';
+            const parts = name.split(/\s+/).filter(Boolean);
+            if (parts.length === 1) return parts[0].slice(0,2).toUpperCase();
+            return (parts[0][0] + parts[1][0]).toUpperCase();
+        }
+
+        function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\' :'&#39;'}[c])); }
+
+        // ========== Team Modal Management ==========
+        // Create or get the team edit modal
+        let teamEditModal = document.getElementById('team-edit-modal');
+        if (!teamEditModal) {
+            // If modal doesn't exist, create it
+            const modalHTML = \`
+                <div id="team-edit-modal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center z-50">
+                    <div class="bg-white rounded-lg shadow-xl w-full max-w-md p-4">
+                        <h3 class="text-lg font-semibold mb-3">Edit Team</h3>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="text-xs text-gray-600">Team Name</label>
+                                <input id="modal-team-name" class="w-full border px-2 py-1 rounded mt-1" type="text">
+                            </div>
+                            <div>
+                                <label class="text-xs text-gray-600">Team Detail</label>
+                                <input id="modal-team-detail" class="w-full border px-2 py-1 rounded mt-1" type="text">
+                            </div>
+                            <div>
+                                <label class="text-xs text-gray-600">Members</label>
+                                <div id="modal-members" class="mt-2 space-y-2 max-h-48 overflow-auto"></div>
+                                <div class="mt-2 text-right">
+                                    <button id="add-member-btn" class="px-3 py-1 text-xs bg-blue-500 text-white rounded">Add member</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex justify-end gap-2">
+                            <button id="modal-cancel" class="px-3 py-1 text-sm bg-gray-200 rounded">Cancel</button>
+                            <button id="modal-save" class="px-3 py-1 text-sm bg-indigo-600 text-white rounded">Save</button>
+                        </div>
+                    </div>
+                </div>
+            \`;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            teamEditModal = document.getElementById('team-edit-modal');
+        }
+
+        function createMemberRow(member = {name:'', sem:''}, idx) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex gap-2 items-center';
+
+            const nameInput = document.createElement('input');
+            nameInput.type = 'text';
+            nameInput.placeholder = 'Full name';
+            nameInput.value = member.name;
+            nameInput.className = 'flex-1 border px-2 py-1 rounded text-xs';
+
+            const semInput = document.createElement('input');
+            semInput.type = 'text';
+            semInput.placeholder = 'Sem';
+            semInput.value = member.sem;
+            semInput.className = 'w-20 border px-2 py-1 rounded text-xs';
+
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'text-sm text-red-500';
+            del.innerText = 'Remove';
+            del.addEventListener('click', () => {
+                const parent = document.getElementById('modal-members');
+                if (parent) parent.removeChild(wrapper);
+            });
+
+            wrapper.appendChild(nameInput);
+            wrapper.appendChild(semInput);
+            wrapper.appendChild(del);
+
+            return wrapper;
+        }
+
+        function openTeamEditModal() {
+            document.getElementById('modal-team-name').value = team.name;
+            document.getElementById('modal-team-detail').value = team.detail;
+            const modalMembers = document.getElementById('modal-members');
+            modalMembers.innerHTML = '';
+            team.members.forEach((m, i) => modalMembers.appendChild(createMemberRow(m, i)));
+            teamEditModal.classList.remove('hidden');
+            teamEditModal.classList.add('flex');
+        }
+
+        function closeTeamEditModal() {
+            teamEditModal.classList.add('hidden');
+            teamEditModal.classList.remove('flex');
+        }
+
+        function addMemberField(e) {
+            e?.preventDefault();
+            const modalMembers = document.getElementById('modal-members');
+            modalMembers.appendChild(createMemberRow());
+            modalMembers.scrollTop = modalMembers.scrollHeight;
+        }
+
+        function saveTeam() {
+            const name = document.getElementById('modal-team-name').value.trim() || 'Team 1';
+            const detail = document.getElementById('modal-team-detail').value.trim() || '';
+            const modalMembers = document.getElementById('modal-members');
+            const rows = Array.from(modalMembers.children);
+            const members = rows.map(row => {
+                const inputs = row.querySelectorAll('input');
+                return { name: inputs[0].value.trim() || 'Member', sem: inputs[1].value.trim() || '' };
+            }).filter(m => m.name);
+
+            team.name = name;
+            team.detail = detail;
+            team.members = members;
+            saveTeamToStorage();
+            renderTeamCard();
+            closeTeamEditModal();
+        }
+
+        // Wire up team edit modal buttons
+        const addMemberBtn = document.getElementById('add-member-btn');
+        const modalCancelBtn = document.getElementById('modal-cancel');
+        const modalSaveBtn = document.getElementById('modal-save');
+
+        if (addMemberBtn) addMemberBtn.addEventListener('click', addMemberField);
+        if (modalCancelBtn) modalCancelBtn.addEventListener('click', closeTeamEditModal);
+        if (modalSaveBtn) modalSaveBtn.addEventListener('click', saveTeam);
+
+        
+            { bg: 'bg-indigo-100', text: 'text-indigo-700', circle: 'bg-indigo-400' },
+            { bg: 'bg-indigo-100', text: 'text-indigo-700', circle: 'bg-indigo-400' },
+            { bg: 'bg-indigo-100', text: 'text-indigo-700', circle: 'bg-indigo-400' },
+            { bg: 'bg-orange-100', text: 'text-orange-700', circle: 'bg-orange-400' }
+        ];
+
+        function renderTeamCard() {
+            // Update team card logo
+            const cardLogo = document.getElementById('team-card-logo');
+            if (cardLogo) cardLogo.innerText = initialsFromName(team.name).slice(0, 2);
+
+            // Update team name and detail
+            const cardName = document.getElementById('team-card-name');
+            const cardDetail = document.getElementById('team-card-detail');
+            if (cardName) cardName.innerText = team.name;
+            if (cardDetail) cardDetail.innerText = team.detail;
+
+            // Update member count
+            const memberCount = document.getElementById('member-count');
+            if (memberCount) memberCount.innerText = team.members.length;
+
+            // Render team members
+            const membersList = document.getElementById('team-card-members');
+            if (membersList) {
+                membersList.innerHTML = '';
+                team.members.forEach((m, idx) => {
+                    const colors = badgeColors[idx % badgeColors.length];
+
+                    const card = document.createElement('div');
+                    card.className = `flex flex-col items-center gap-2 p-3 sm:p-4 rounded-lg ${colors.bg} text-center`;
+
+                    const badge = document.createElement('div');
+                    badge.className = `w-10 h-10 sm:w-12 sm:h-12 rounded-full ${colors.circle} flex items-center justify-center text-white font-bold text-lg sm:text-xl`;
+                    badge.innerText = initialsFromName(m.name).slice(0, 1);
+
+                    const name = document.createElement('div');
+                    name.className = `text-xs sm:text-sm font-semibold ${colors.text} truncate w-full`;
+                    name.innerText = escapeHtml(m.name);
+                    name.title = m.name;
+
+                    const sem = document.createElement('div');
+                    sem.className = `text-xs ${colors.text} opacity-75`;
+                    sem.innerText = escapeHtml(m.sem);
+
+                    card.appendChild(badge);
+                    card.appendChild(name);
+                    card.appendChild(sem);
+                    membersList.appendChild(card);
+                });
+            }
+        }
+
+        function openTeamModal() {
+            // Populate modal with current team data
+            document.getElementById('modal-team-logo').innerText = initialsFromName(team.name).slice(0, 2);
+            document.getElementById('modal-team-name').innerText = team.name;
+            document.getElementById('modal-team-detail').innerText = team.detail;
+
+            const membersList = document.getElementById('modal-team-members');
+            membersList.innerHTML = '';
+
+            team.members.forEach((m, idx) => {
+                const colors = badgeColors[idx % badgeColors.length];
+                
+                const row = document.createElement('div');
+                row.className = `flex items-center gap-3 p-3 rounded-lg ${colors.bg}`;
+
+                const badge = document.createElement('div');
+                badge.className = `w-10 h-10 rounded-full ${colors.circle} flex items-center justify-center text-white font-bold flex-shrink-0`;
+                badge.innerText = initialsFromName(m.name).slice(0, 1);
+
+                const info = document.createElement('div');
+                info.className = 'flex-1 min-w-0';
+                info.innerHTML = `<div class="text-sm font-semibold ${colors.text} truncate">${escapeHtml(m.name)}</div><div class="text-xs ${colors.text} opacity-75">${escapeHtml(m.sem)}</div>`;
+
+                row.appendChild(badge);
+                row.appendChild(info);
+                membersList.appendChild(row);
+            });
+
+            // Show modal
+            teamModal.classList.remove('hidden');
+            teamModal.classList.add('flex');
+        }
+
+        function closeTeamModal() {
+            teamModal.classList.add('hidden');
+            teamModal.classList.remove('flex');
+        }
+
+        // Attach event listeners
+        const teamCardEditBtn = document.getElementById('team-card-edit-btn');
+        if (teamCardEditBtn) {
+            teamCardEditBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openTeamEditModal();
+            });
+        }
+
+        if (teamNavBtn) {
+            teamNavBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openTeamModal();
+            });
+        }
+
+        if (teamNavMobileBtn) {
+            teamNavMobileBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                openTeamModal();
+                // Close mobile menu
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        }
+
+        if (teamModalClose) {
+            teamModalClose.addEventListener('click', closeTeamModal);
+        }
+
+        if (teamModalCloseBtn) {
+            teamModalCloseBtn.addEventListener('click', closeTeamModal);
+        }
+
+        // Close modal when clicking outside
+        if (teamModal) {
+            teamModal.addEventListener('click', (e) => {
+                if (e.target === teamModal) {
+                    closeTeamModal();
+                }
+            });
+        }
+
+        // Initial render of team card
+        renderTeamCard();
+    </script>
+</body>
+</html>

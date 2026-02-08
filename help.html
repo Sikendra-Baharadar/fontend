@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Guidelines</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        
+        .nav-link {
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+            transition: left 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            left: 100%;
+        }
+        
+        .card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12), 
+                        0 0 30px rgba(59, 130, 246, 0.15);
+        }
+        
+        .card:hover::before {
+            opacity: 1;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card { animation: fadeInUp 0.6s ease-out forwards; }
+        .card:nth-child(2) { animation-delay: 0.1s; }
+        .card:nth-child(3) { animation-delay: 0.2s; }
+        
+        .code-block {
+            background: #1f2937;
+            color: #e5e7eb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            border-left: 4px solid #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-14 sm:h-16">
+                <div class="flex items-center">
+                    <h1 class="text-lg sm:text-xl md:text-2xl font-bold text-gray-900">MyApp</h1>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                    <a href="indext.html#home" class="nav-link text-sm md:text-base text-gray-600 hover:text-blue-600 transition">Home</a>
+                    <a href="help.html" class="nav-link text-sm md:text-base text-blue-600 font-semibold hover:text-blue-700 transition">Help</a>
+                    <a href="indext.html#cards" class="nav-link text-sm md:text-base text-gray-600 hover:text-blue-600 transition">Submit</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-3 space-y-1">
+                <a href="indext.html#home" class="block px-3 py-2 rounded-lg text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition">Home</a>
+                <a href="help.html" class="block px-3 py-2 rounded-lg text-blue-600 bg-blue-50 font-semibold transition">Help</a>
+                <a href="indext.html#cards" class="block px-3 py-2 rounded-lg text-gray-600 hover:bg-blue-50 hover:text-blue-600 transition">Submit</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-6 sm:py-8 md:py-12">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-6 sm:mb-8">Help & Guidelines</h2>
+
+        <div class="space-y-8">
+            <!-- Guidelines Section -->
+            <div id="guidelines" class="card bg-white rounded-lg shadow-md p-3 sm:p-4">
+                <div class="flex items-start gap-3 mb-4">
+                    <div class="bg-blue-100 p-2 rounded-lg flex-shrink-0">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base sm:text-lg font-bold text-gray-900 mb-3">📋 Student Guidelines</h3>
+                        <ul class="space-y-2 text-xs sm:text-sm text-gray-700">
+                            <li class="flex items-start gap-2">
+                                <span class="text-blue-600 font-bold flex-shrink-0">1.</span>
+                                <span><strong>Academic Integrity:</strong> All submissions must be original work. Properly cite all references and external sources.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-blue-600 font-bold flex-shrink-0">2.</span>
+                                <span><strong>Deadline Compliance:</strong> Submit assignments before the deadline. Late submissions may incur a 10% penalty per day.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-blue-600 font-bold flex-shrink-0">3.</span>
+                                <span><strong>Code Quality:</strong> Write clean, readable, and well-documented code. Use meaningful variable names and add comments.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-blue-600 font-bold flex-shrink-0">4.</span>
+                                <span><strong>Testing:</strong> Test your code thoroughly before submission. Include unit tests and error handling.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-blue-600 font-bold flex-shrink-0">5.</span>
+                                <span><strong>Repository Management:</strong> Maintain a clean GitHub repository with meaningful commit messages.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-blue-600 font-bold flex-shrink-0">6.</span>
+                                <span><strong>Presentation:</strong> Create clear, professional PowerPoint slides explaining your project.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-blue-600 font-bold flex-shrink-0">7.</span>
+                                <span><strong>Communication:</strong> Ask questions in class or via email. Don't hesitate to reach out for clarification.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PPT Demo Section -->
+            <div id="ppt-demo" class="card bg-white rounded-lg shadow-md p-3 sm:p-4">
+                <div class="flex items-start gap-3 mb-4">
+                    <div class="bg-purple-100 p-2 rounded-lg flex-shrink-0">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base sm:text-lg font-bold text-gray-900 mb-3">📊 PPT Demo Uploads</h3>
+                        <div class="space-y-4">
+                            <!-- Best Practices -->
+                            <div class="bg-purple-50 border border-purple-200 rounded p-3">
+                                <h4 class="text-xs sm:text-sm font-semibold text-purple-900 mb-2">✅ Best Practices:</h4>
+                                <ul class="text-xs sm:text-sm text-purple-800 space-y-1 list-disc list-inside">
+                                    <li>Keep slides simple (5-7 bullet points max)</li>
+                                    <li>Use high-quality images and diagrams</li>
+                                    <li>Maintain consistent formatting</li>
+                                    <li>Include problem, solution, results, conclusion</li>
+                                </ul>
+                            </div>
+
+                            <!-- Upload Area (Drag & Drop) -->
+                            <div class="border-2 border-dashed border-purple-300 bg-purple-50 rounded-lg p-4 sm:p-6 text-center cursor-pointer transition-all duration-200 hover:border-purple-500 hover:bg-purple-100" id="ppt-help-upload-zone">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 sm:w-10 sm:h-10 mx-auto text-purple-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                                </svg>
+                                <p class="text-xs sm:text-sm font-semibold text-gray-700">Drag & drop PPT files here</p>
+                                <p class="text-xs text-gray-600 mt-1">or</p>
+                                <input id="ppt-help-file-input" type="file" accept=".ppt,.pptx" multiple hidden>
+                                <button id="ppt-help-browse-btn" class="mt-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-semibold rounded transition-colors">
+                                    Browse Files
+                                </button>
+                            </div>
+
+                            <!-- Demo List -->
+                            <div id="ppt-help-demo-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <!-- PPT demo cards rendered by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Git Commands Section -->
+            <div id="git-commands" class="card bg-white rounded-lg shadow-md p-3 sm:p-4">
+                <div class="flex items-start gap-3 mb-4">
+                    <div class="bg-orange-100 p-2 rounded-lg flex-shrink-0">
+                        <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4m0 0l1 1m-1-1l-1 1m1 1l1-1m-1 1l-1-1M9 9h0m11 11H9"></path>
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base sm:text-lg font-bold text-gray-900 mb-3">💻 Git Commands Reference</h3>
+                        <div class="space-y-3">
+                            <!-- Initial Setup -->
+                            <div class="border-l-4 border-orange-400 pl-3">
+                                <h4 class="text-xs sm:text-sm font-semibold text-gray-900 mb-2">🔧 Initial Setup:</h4>
+                                <div class="code-block text-xs sm:text-xs font-mono">
+                                    <div>git config --global user.name "Your Name"</div>
+                                    <div>git config --global user.email "your@email.com"</div>
+                                </div>
+                            </div>
+
+                            <!-- Clone Repository -->
+                            <div class="border-l-4 border-green-400 pl-3">
+                                <h4 class="text-xs sm:text-sm font-semibold text-gray-900 mb-2">📥 Clone Repository:</h4>
+                                <div class="code-block text-xs sm:text-xs font-mono">
+                                    <div>git clone https://github.com/username/repo.git</div>
+                                </div>
+                            </div>
+
+                            <!-- Basic Workflow -->
+                            <div class="border-l-4 border-blue-400 pl-3">
+                                <h4 class="text-xs sm:text-sm font-semibold text-gray-900 mb-2">✏️ Basic Workflow:</h4>
+                                <div class="code-block text-xs sm:text-xs font-mono">
+                                    <div>git status</div>
+                                    <div>git add .</div>
+                                    <div>git commit -m "Your message"</div>
+                                    <div>git push origin main</div>
+                                    <div>git pull origin main</div>
+                                </div>
+                            </div>
+
+                            <!-- Push & Pull -->
+                            <div class="border-l-4 border-teal-400 pl-3">
+                                <h4 class="text-xs sm:text-sm font-semibold text-gray-900 mb-2">⬆️ Push & ⬇️ Pull</h4>
+                                <div class="code-block text-xs sm:text-xs font-mono">
+                                    <div>git remote add origin https://github.com/USERNAME/REPO.git</div>
+                                    <div>git push -u origin main    # initial push</div>
+                                    <div>git push -u origin feature-name   # push new branch and set upstream</div>
+                                    <div>git push    # subsequent pushes</div>
+                                    <div>git pull    # pull and merge remote changes</div>
+                                    <div>git pull --rebase origin main   # pull with rebase (clean history)</div>
+                                </div>
+                            </div>
+
+                            <!-- View History -->
+                            <div class="border-l-4 border-purple-400 pl-3">
+                                <h4 class="text-xs sm:text-sm font-semibold text-gray-900 mb-2">📜 View History:</h4>
+                                <div class="code-block text-xs sm:text-xs font-mono">
+                                    <div>git log --oneline</div>
+                                    <div>git diff</div>
+                                </div>
+                            </div>
+
+                            <!-- Undo Changes -->
+                            <div class="border-l-4 border-red-400 pl-3">
+                                <h4 class="text-xs sm:text-sm font-semibold text-gray-900 mb-2">↩️ Undo Changes:</h4>
+                                <div class="code-block text-xs sm:text-xs font-mono">
+                                    <div>git restore filename</div>
+                                    <div>git reset HEAD~1</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips removed -->
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        // ========== PPT Demo Upload Functionality ==========
+        const PPT_STORAGE_KEY = 'pptDemos_help_v1';
+
+        function loadPptDemos() {
+            try {
+                const raw = localStorage.getItem(PPT_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                console.warn('Failed to load PPT demos:', e);
+                return [];
+            }
+        }
+
+        function savePptDemos(demos) {
+            try {
+                localStorage.setItem(PPT_STORAGE_KEY, JSON.stringify(demos));
+            } catch (e) {
+                console.warn('Failed to save PPT demos:', e);
+            }
+        }
+
+        function addPptFile(file) {
+            if (!file.name.match(/\.(ppt|pptx)$/i)) {
+                alert('Please upload a valid PowerPoint file (.ppt or .pptx)');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const demos = loadPptDemos();
+                const newDemo = {
+                    id: Date.now(),
+                    name: file.name,
+                    uploadDate: new Date().toLocaleString(),
+                    size: (file.size / 1024 / 1024).toFixed(2),
+                    data: e.target.result
+                };
+                demos.push(newDemo);
+                savePptDemos(demos);
+                renderPptDemos();
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function deletePptDemo(id) {
+            if (!confirm('Are you sure you want to delete this PPT demo?')) return;
+            const demos = loadPptDemos().filter(d => d.id !== id);
+            savePptDemos(demos);
+            renderPptDemos();
+        }
+
+        function downloadPptDemo(id) {
+            const demos = loadPptDemos();
+            const demo = demos.find(d => d.id === id);
+            if (!demo) return;
+
+            const blob = new Blob([new Uint8Array(Object.values(demo.data))], {
+                type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = demo.name;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function renderPptDemos() {
+            const demos = loadPptDemos();
+            const listEl = document.getElementById('ppt-help-demo-list');
+            listEl.innerHTML = '';
+
+            if (demos.length === 0) {
+                listEl.innerHTML = '<p class="col-span-full text-center text-gray-500 text-sm">No PPT demos uploaded yet.</p>';
+                return;
+            }
+
+            demos.forEach(demo => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-lg shadow-md p-3 hover:shadow-lg transition-shadow border border-gray-200';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between mb-2">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-semibold text-gray-900 truncate" title="${demo.name}">${demo.name}</h4>
+                            <p class="text-xs text-gray-500 mt-1">Size: ${demo.size} MB</p>
+                            <p class="text-xs text-gray-400 mt-1">Uploaded: ${demo.uploadDate}</p>
+                        </div>
+                        <div class="flex gap-1 ml-2 flex-shrink-0">
+                            <button onclick="downloadPptDemo(${demo.id})" class="p-1 text-purple-600 hover:bg-purple-50 rounded" title="Download">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                </svg>
+                            </button>
+                            <button onclick="deletePptDemo(${demo.id})" class="p-1 text-red-600 hover:bg-red-50 rounded" title="Delete">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3H4v2h16V7h-3z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        // Wire up drag-drop and file input for help page
+        const uploadZone = document.getElementById('ppt-help-upload-zone');
+        const fileInput = document.getElementById('ppt-help-file-input');
+        const browseBtn = document.getElementById('ppt-help-browse-btn');
+
+        if (uploadZone && fileInput && browseBtn) {
+            browseBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                fileInput.click();
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                Array.from(e.target.files).forEach(file => addPptFile(file));
+                e.target.value = '';
+            });
+
+            uploadZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadZone.classList.add('border-purple-500', 'bg-purple-100');
+            });
+
+            uploadZone.addEventListener('dragleave', () => {
+                uploadZone.classList.remove('border-purple-500', 'bg-purple-100');
+            });
+
+            uploadZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadZone.classList.remove('border-purple-500', 'bg-purple-100');
+                Array.from(e.dataTransfer.files).forEach(file => addPptFile(file));
+            });
+        }
+
+        // Initial render
+        renderPptDemos();
+    </script>
+</body>
+</html>
